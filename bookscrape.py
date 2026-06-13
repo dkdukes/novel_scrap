@@ -1,6 +1,7 @@
 import requests
-
 from bs4 import BeautifulSoup
+import pandas as pd
+
 
 url = "http://books.toscrape.com/index.html"
 
@@ -23,10 +24,24 @@ for card in cards:
 
     book_item = {
         "title" : title,
-        "price" : price
+        "price" : price.replace('£','')
     }
 
     all_books.append(book_item)
 
-print(all_books)
+# print(all_books)
+
+df = pd.DataFrame(all_books)
+
+# df.to_csv("scraped_books.csv")
+df.to_excel("scraped_books.xlsx",index=False)
+
+# print("-----Preview Data----")
+# print(df.head())
+
+# df['price'] = df['price'].str.replace('£','').astype(float)
+
+# average_price = df["price"].mean
+
+# print(average_price)
 
