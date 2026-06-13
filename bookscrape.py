@@ -1,10 +1,32 @@
 import requests
 
+from bs4 import BeautifulSoup
+
 url = "http://books.toscrape.com/index.html"
 
 response = requests.get(url)
 
-if response.status_code == 200:
-    data = response.content
+soup = BeautifulSoup(response.content ,"html.parser")
 
-    print(data[0])
+cards= soup.select(".product_pod")
+
+# print(cards[0])
+
+all_books = []
+
+for card in cards:
+    title = card.select_one("h3 a").text
+
+    price = card.select_one(".price_color").text
+
+    # print(price)
+
+    book_item = {
+        "title" : title,
+        "price" : price
+    }
+
+    all_books.append(book_item)
+
+print(all_books)
+
